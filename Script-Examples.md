@@ -25,7 +25,9 @@ await transaction('HomePage', async t => {
     t.title = '00 Open the home page';
     await tab.navigate('http://computest.nl/', {timeout: '10s'});
     await tab.wait(async () => {
-        await wait.documentComplete().selector('#layerslider_1 p.slider-text').isDisplayed();
+        await wait.documentComplete()
+                  .selector('#layerslider_1 p.slider-text')
+                  .isDisplayed();
     });
 });
 ```
