@@ -36,3 +36,46 @@ await transaction('HomePage', async t => {
     });
 });
 ```
+
+# Tabs
+The "tabs" module is used to create new tabs, to navigate them to an URL, to run scripts within the tab and to wait until the content of a tab has reached a certain condition.
+
+```javascript
+'Openrunner-Script: v1';
+const tabs = await include('tabs');
+await include('wait');
+
+// Create a new tab (another tab may be created by calling this function a second time)
+const tab = await tabs.create();
+
+// Navigate the tab to the given URL, as if a user entered something in the address bar.
+// This function will wait until the HTML begins to load, if this takes longer than 10 
+// seconds, and error is thrown. (the default timeout is 30s) 
+await tab.navigate('http://computest.nl/', {timeout: '10s'});
+
+// Run the given function within the content of the tab and wait until the function is
+// done. Note: if the tab navigates to a new page before the function is done, an error
+// will be thrown
+await tab.run(async () => {
+    console.log('The url is:', document.location.href)
+});
+
+// Run the given function within the content of the tab and wait until the function is
+// done. However if the tab navigates to a new page before the function is done, 
+// execute the function again on the new page.
+// `tab.wait()` (instead of `tab.run()`) is recommended when you are waiting for a 
+// DOM element because any redirects performed by the web page will be handled 
+// transparently
+await tab.wait(async () => {
+    await wait.selector('.cookieConsentButton');
+});
+
+// Run the given function within the content of the tab and wait until the tab has
+// navigated to a different page.
+// This function is useful if you are clicking on a regular link and you would like
+// to wait until the next page is starting to load
+await tab.waitForNewPage(async () => {
+    const button = await wait.selector('.cookieConsentButton');
+    button.click();
+});
+```
