@@ -80,4 +80,15 @@ await tab.waitForNewPage(async () => {
     const button = await wait.selector('.cookieConsentButton');
     button.click();
 });
+
+// It is also possible to pass data to your function:
+await tab.run(async ({foo}) => {
+    console.log('foo is:', foo);
+}, {foo: 'bar baz'});
+
+// Or, to return data from your function:
+const bodyClass = await tab.run(async () => {
+    return document.body.className;
+});
+console.log('body class is', bodyClass);
 ```
