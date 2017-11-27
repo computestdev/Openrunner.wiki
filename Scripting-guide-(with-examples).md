@@ -220,7 +220,7 @@ await wait.timeout(1500).documentComplete(); // 1.5 second timeout
 The target action is used to simply set the `current value`. It is almost always used as the first action in the chain.
 
 ```javascript
-await wait.target(window).selector('html')
+await wait.target(window).selector('html') // if .target() is not used, this is the default
 await wait.target(document).documentInteractive()
 await wait.target(document.body).check(body => body.classList.contains('foo'))
 await wait.target([someElement, anotherElement]).selectorAll('p')
@@ -241,14 +241,14 @@ await wait.selectorAll('img.thumbnail').amount(2, 4) // 2 or 3 or 4
 Return the first `Element` (or `null`) that matches the given CSS selector and is a descendant of any objects in `current value`.
 
 ```javascript
-const link = await wait.target(window).selector('a.someLink');
+const link = await wait.selector('a.someLink');
 link.click();
 
 const anotherLink = await wait.target([someElement, anotherElement]).selector('a.someLink');
 anotherLink.click();
 
 const needsSomeEscaping = '#"b[l]a'
-await wait.target(window).selector`div[data-foo=${needsSomeEscaping}]`;
+await wait.selector`div[data-foo=${needsSomeEscaping}]`;
 ```
 
 
@@ -256,18 +256,18 @@ await wait.target(window).selector`div[data-foo=${needsSomeEscaping}]`;
 Return all `Element` instances (as an array) that match the given CSS selector and are a descendant of any objects in `current value`.
 
 ```javascript
-const links = await wait.target(window).selectorAll('.todoList a');
+const links = await wait.selectorAll('.todoList a');
 links.forEach(link => link.click());
 
 const needsSomeEscaping = '#"b[l]a'
-await wait.target(window).selectorAll`div[data-foo=${needsSomeEscaping}]`;
+await wait.selectorAll`div[data-foo=${needsSomeEscaping}]`;
 ```
 
 #### .xpath(expression)
 Execute the given XPath `expression` setting the `current value` as the XPath `context node` and return the first `Element` instance that matches. A result that is _not_ an `Element` will result in an error.
 
 ```javascript
-await wait.target(window).xpath(`.//h1[./@id = 'introduction']`);
+await wait.xpath(`.//h1[./@id = 'introduction']`);
 await wait.target(document.body).xpath(`./p`);
 ```
 
@@ -277,7 +277,7 @@ _Note: XPath expressions often cause more overhead than CSS Selectors._
 Execute the given XPath `expression` setting the `current value` as the XPath `context node` and return the all `Element` instances that match. A result that is _not_ an `Element` will result in an error.
 
 ```javascript
-await wait.target(window).xpathAll(`.//a[@href]`).amount(10, Infinity);
+await wait.xpathAll(`.//a[@href]`).amount(10, Infinity);
 await wait.target(document.body).xpathAll(`./p`).amount(0);
 ```
 
