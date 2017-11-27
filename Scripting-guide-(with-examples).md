@@ -92,3 +92,39 @@ const bodyClass = await tab.run(async () => {
 });
 console.log('body class is', bodyClass);
 ```
+
+# Assertions
+The chaijs library is included to perform assertions with.
+The [_expect_](http://chaijs.com/api/bdd/) and [_assert_](http://chaijs.com/api/assert/) styles are available. A few useful plugins are also included: [chai-subset](http://chaijs.com/plugins/chai-subset/), [chai-arrays](chaijs.com/plugins/chai-arrays/), [chai-dom](http://chaijs.com/plugins/chai-dom/).
+
+```javascript
+'Openrunner-Script: v1';
+const tabs = await include('tabs');
+await include('wait');
+const assert = await include('assert'); // http://chaijs.com/api/assert/
+
+assert.deepEqual({foo: 123}, {foo: 123});
+
+const tab = await tabs.create();
+await tab.navigate('http://computest.nl/', {timeout: '10s'});
+await tab.wait(async () => {
+    await wait.documentComplete();
+    assert.include(document.body.textContent, 'performance');
+});
+```
+
+```javascript
+'Openrunner-Script: v1';
+const tabs = await include('tabs');
+await include('wait');
+const expect = await include('expect'); // http://chaijs.com/api/bdd/
+
+expect({foo: 123}).to.deep.equal({foo: 123});
+
+const tab = await tabs.create();
+await tab.navigate('http://computest.nl/', {timeout: '10s'});
+await tab.wait(async () => {
+    await wait.documentComplete();
+    expect(document.body.textContent).to.include('performance');
+});
+```
