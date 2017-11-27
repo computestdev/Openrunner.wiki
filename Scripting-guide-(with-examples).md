@@ -174,3 +174,33 @@ await tab.wait(async () => {
 });
 await screenshot.take('A comment describing my pretty screenshot');
 ```
+
+# Wait
+The "wait" module lets you wait for various conditions on the web page, such as the loading state of the web page, the presence or absence of DOM elements/attributes, the loading of images, etc.
+
+When using this module you construct a wait "expression", which consists of various actions chained together. The script run (and your transaction) is paused until all the actions have been completed.
+
+A complex example:
+```javascript
+'Openrunner-Script: v1';
+const tabs = await include('tabs');
+await include('wait');
+
+const tab = await tabs.create();
+await tab.navigate('http://computest.nl/', {timeout: '10s'});
+
+await transaction('HomePage', async t => {
+    await tab.wait(async () => {
+        // 1. wait until document has a readyState of "complete" (All 
+        // synchronous resources of the HTML document have been loaded)
+        // 2. Wait for the given CSS Selector to return a result
+        // 3. Wait for the result from step 2 to contain the given text
+        // 4. Wait for the result from step 2 to be displayed on the screen
+        await wait.timeout('10s')
+            .documentComplete()            
+            .selector('#layerslider_1 p.slider-text')
+            .containsText('Hoe snel zijn je systemen')
+            .isDisplayed();
+    });
+});
+```
