@@ -204,34 +204,17 @@ await transaction('HomePage', async t => {
     });
 });
 ```
-
+## Wait actions
 The wait module supports the following actions:
+
 #### .timeout(duration)
 This action sets the timeout for all subsequent actions. If the timeout duration is reached, the Promise of the `execution` rejects with an `Error`. If this action is not specified, a default timeout of 30 seconds is used.
 
 ```javascript
-await wait.target(document).documentComplete(); // 30 second timeout
-await wait.target(document).timeout('1s').documentComplete(); // 1 second timeout
-await wait.target(document).timeout(1500).documentComplete(); // 1.5 second timeout
+await wait.documentComplete(); // 30 second timeout
+await wait.timeout('1s').documentComplete(); // 1 second timeout
+await wait.timeout(1500).documentComplete(); // 1.5 second timeout
 ```
-
-The error object contains the following properties:
-```javascript
-const expression = await wait.target(document).timeout('1.2s').documentComplete();
-const fullExpression = expression.selector('body');
-try {
-  await fullExpression;
-}
-catch (err) {
-  console.log(err.name); // String("BluefoxTimeoutError")
-  console.log(err.message); // String("Wait expression timed out after 1.2 seconds because the HTML document has not yet been parsed")
-  console.log(err.actionFailure); // String("the HTML document has not yet been parsed")
-  console.log(err.timeout); // Number(1200) - milliseconds
-  console.log(err.expression === expression); // Boolean(true)
-  console.log(err.fullExpression === fullExpression); // Boolean(true)
-}
-```
-
 
 #### .target(value)
 The target action is used to simply set the `current value`. It is almost always used as the first action in the chain.
@@ -247,11 +230,11 @@ await wait.target([someElement, anotherElement]).selectorAll('p')
 This action causes the execution to remain pending if the `current value` has less than `minimum` or more than `maximum` objects.  If this action is not specified, the execution waits until `current value` contains 1 or more objects.  The `current value` is not modified by this action.
 
 ```javascript
-await wait.target(window).selectorAll('img.thumbnail') // 1 or more
-await wait.target(window).selectorAll('img.thumbnail').amount(1, Infinity) // 1 or more
-await wait.target(window).selectorAll('img.thumbnail').amount(1) // exactly 1
-await wait.target(window).selectorAll('img.thumbnail').amount(0) // exactly 0
-await wait.target(window).selectorAll('img.thumbnail').amount(2, 4) // 2 or 3 or 4
+await wait.selectorAll('img.thumbnail') // 1 or more
+await wait.selectorAll('img.thumbnail').amount(1, Infinity) // 1 or more
+await wait.selectorAll('img.thumbnail').amount(1) // exactly 1
+await wait.selectorAll('img.thumbnail').amount(0) // exactly 0
+await wait.selectorAll('img.thumbnail').amount(2, 4) // 2 or 3 or 4
 ```
 
 #### .selector(cssSelector)
