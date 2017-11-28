@@ -337,3 +337,45 @@ await wait.selector('p.introduction').containsText('hello')
 await wait.selector('p.introduction').containsText(/hello/)
 await wait.selectorAll('p').containsText('ipsum').amount(10, 50);
 ```
+
+# Simulating input events (mouse / keyboard)
+The "eventSimulation" module lets you simulate user input (DOM Events). Such as focusing an input element or clicking on links. Currently, two functions are available, but more will be added in future versions:
+
+## Clicking
+Click on a regular link, or any kind of dynamic button. The left mouse button will be held down for a few centiseconds.
+
+```javascript
+'Openrunner-Script: v1';
+const tabs = await include('tabs');
+await include('wait');
+await include('eventSimulation');
+const tab = await tabs.create();
+
+await transaction('HomePage', async t => {
+    await tab.navigate('http://computest.nl/', {timeout: '10s'});
+    await tab.waitForNewPage(async () => {
+        const links = await wait.selectorAll('#menu-main-header-menu > li > a').containsText('Actueel').amount(1);
+        await eventSimulation.click(links[0]);
+    });
+});
+```
+
+## Focus
+Focus an element, even if the browser tab itself is out of focus.
+
+```javascript
+'Openrunner-Script: v1';
+const tabs = await include('tabs');
+await include('wait');
+await include('eventSimulation');
+const tab = await tabs.create();
+
+await transaction('HomePage', async t => {
+    await tab.navigate('https://www.computest.nl/contact/', {timeout: '10s'});
+    await tab.run(async () => {
+        const nameInput = await wait.selector('textarea[name=your-message]');
+        await eventSimulation.focus(nameInput);
+        document.activeElement.value += 'Hallo!'
+    });
+});
+```
