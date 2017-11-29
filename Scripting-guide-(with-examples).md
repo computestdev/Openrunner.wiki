@@ -379,3 +379,24 @@ await transaction('HomePage', async t => {
     });
 });
 ```
+
+# Blocking HTTP requests
+The "requestBlocking" module lets you block HTTP requests using a matching expression (wildcards). It functions very similar as ad-blockers. More information about how to match URLs can be found here: https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Match_patterns
+
+```javascript
+'Openrunner-Script: v1';
+const tabs = await include('tabs');
+const wait = await include('wait');
+const requestBlocking = await include('requestBlocking');
+const tab = await tabs.create();
+
+await requestBlocking.block([
+    '*://*.google-analytics.com/*',
+    'https://www.computest.nl/wp-content/uploads/2016/05/computest-logo-2016.png',
+]);
+
+await transaction('HomePage', async t => {
+    await tab.navigate('http://computest.nl/');
+});
+await wait.delay('5s');
+```
