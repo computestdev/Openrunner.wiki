@@ -400,3 +400,21 @@ await transaction('HomePage', async t => {
 });
 await wait.delay('5s');
 ```
+
+# Modifying HTTP Requests
+The "requestModification" module lets you add/change/remove HTTP request/response headers. More information about how to match URLs can be found here: https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Match_patterns
+
+```javascript
+'Openrunner-Script: v1';
+const tabs = await include('tabs');
+const requestModification = await include('requestModification');
+const tab = await tabs.create();
+
+await requestModification.modifyRequestHeaders(['https://*.duckduckgo.com/*'], {
+    'X-Foo': 'the foo header!', // Add a new header
+    'User-Agent': 'Mozilla/5.0 Lizard/20100101 Vuurvosje/140.0', // Modify a header
+    'Accept-Encoding': null, // Remove a header
+});
+
+await tab.navigate('https://duckduckgo.com/?q=user+agent&t=ffsb&ia=answer');
+```
