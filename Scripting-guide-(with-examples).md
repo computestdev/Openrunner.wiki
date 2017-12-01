@@ -418,3 +418,18 @@ await requestModification.modifyRequestHeaders(['https://*.duckduckgo.com/*'], {
 
 await tab.navigate('https://duckduckgo.com/?q=user+agent&t=ffsb&ia=answer');
 ```
+
+```javascript
+'Openrunner-Script: v1';
+const tabs = await include('tabs');
+const requestModification = await include('requestModification');
+const tab = await tabs.create();
+
+await requestModification.modifyResponseHeaders('<all_urls>', {
+    // disable caching
+    'Cache-Control': 'no-cache, no-store, must-revalidate',
+    'X-Foo': 'Bar!',
+});
+
+await tab.navigate('https://www.computest.nl/');
+```
