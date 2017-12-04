@@ -188,7 +188,8 @@ const tab = await tabs.create();
 await tab.navigate('http://computest.nl/', {timeout: '10s'});
 await tab.wait(async () => {
     await wait.documentComplete();
-    // wait a while to figure out if the page is modified further after documentComplete
+    // wait a while to figure out if the page is modified further 
+    // after documentComplete
     await wait.delay('10s'); 
 });
 ```
