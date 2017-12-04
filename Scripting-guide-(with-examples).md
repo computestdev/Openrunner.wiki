@@ -175,6 +175,24 @@ await tab.wait(async () => {
 await screenshot.take('A comment describing my pretty screenshot');
 ```
 
+## mutationEvents
+If this module is enabled, element mutations in the DOM on the web page will be logged. This module is intended as a debugging aid, to figure out how the page is modified by its various scripts. It causes a lot of overhead, so it should not be used during benchmarks!
+
+```javascript
+'Openrunner-Script: v1';
+const tabs = await include('tabs');
+await include('wait');
+await include('mutationEvents');
+
+const tab = await tabs.create();
+await tab.navigate('http://computest.nl/', {timeout: '10s'});
+await tab.wait(async () => {
+    await wait.documentComplete();
+    // wait a while to figure out if the page is modified further after documentComplete
+    await wait.delay('10s'); 
+});
+```
+
 # Wait
 The "wait" module lets you wait for various conditions on the web page, such as the loading state of the web page, the presence or absence of DOM elements/attributes, the loading of images, etc.
 
