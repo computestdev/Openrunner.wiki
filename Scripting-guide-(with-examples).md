@@ -182,6 +182,7 @@ If this module is enabled, element mutations in the DOM on the web page will be 
 'Openrunner-Script: v1';
 const tabs = await include('tabs');
 await include('wait');
+await include('contentEvents');
 await include('mutationEvents');
 
 const tab = await tabs.create();
