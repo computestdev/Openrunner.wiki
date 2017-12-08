@@ -380,6 +380,44 @@ await transaction('HomePage', async t => {
 });
 ```
 
+## Keyboard with text Input
+Send keyboard events to the DOM and simulate that a user is entering keyboard keys into a textual form control using the `keyboardTextInput()` function. This function can only be used on elements that are able to receive text input, such as `<textarea>`, `<input type=text>` and `<div contenteditable=true></div>`
+
+```javascript
+'Openrunner-Script: v1';
+const tabs = await include('tabs');
+await include('wait');
+await include('eventSimulation');
+const tab = await tabs.create();
+
+await transaction('HomePage', async t => {
+    await tab.navigate('https://www.computest.nl/contact/', {timeout: '10s'});
+    await tab.run(async () => {
+        const nameInput = await wait.selector('textarea[name=your-message]');
+        await eventSimulation.keyboardTextInput(nameInput, [...'Hallo!', 'Enter', ...'Wereld']);
+    });
+});
+```
+
+## Keyboard, events only
+Send keyboard events to the DOM using the `keyboardKeys()` function. This function does not update the value of any input controls! It is only useful if there is any javascript on the page that acts upon input values. However, unlike `keyboardTextInput()`, it may be used on ANY element.
+
+```javascript
+'Openrunner-Script: v1';
+const tabs = await include('tabs');
+await include('wait');
+await include('eventSimulation');
+const tab = await tabs.create();
+
+await transaction('HomePage', async t => {
+    await tab.navigate('https://www.computest.nl/contact/', {timeout: '10s'});
+    await tab.run(async () => {
+        const nameInput = await wait.selector('textarea[name=your-message]');
+        await eventSimulation.keyboardKeys(nameInput, [...'Hallo!', 'Enter', ...'Wereld']);
+    });
+});
+```
+
 ## Focus
 Focus an element, even if the browser tab itself is out of focus.
 
