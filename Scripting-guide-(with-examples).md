@@ -394,7 +394,11 @@ await transaction('HomePage', async t => {
     await tab.navigate('https://www.computest.nl/contact/', {timeout: '10s'});
     await tab.run(async () => {
         const nameInput = await wait.selector('textarea[name=your-message]');
-        await eventSimulation.keyboardTextInput(nameInput, [...'Hallo!', 'Enter', ...'Wereld']);
+        await eventSimulation.keyboardTextInput(nameInput, [
+            ...'Hallo!',
+            'Enter',
+            ...'Wereld',
+        ]);
     });
 });
 ```
@@ -413,7 +417,11 @@ await transaction('HomePage', async t => {
     await tab.navigate('https://www.computest.nl/contact/', {timeout: '10s'});
     await tab.run(async () => {
         const nameInput = await wait.selector('textarea[name=your-message]');
-        await eventSimulation.keyboardKeys(nameInput, [...'Hallo!', 'Enter', ...'Wereld']);
+        await eventSimulation.keyboardKeys(nameInput, [
+            ...'Hallo!',
+            'Enter',
+            ...'Wereld',
+        ]);
     });
 });
 ```
