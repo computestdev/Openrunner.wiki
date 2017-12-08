@@ -97,7 +97,7 @@ console.log('body class is', bodyClass);
 
 # Assertions
 The chaijs library is included to perform assertions with.
-The [_expect_](http://chaijs.com/api/bdd/) and [_assert_](http://chaijs.com/api/assert/) styles are available. A few useful plugins are also included: [chai-subset](http://chaijs.com/plugins/chai-subset/), [chai-arrays](chaijs.com/plugins/chai-arrays/), [chai-dom](http://chaijs.com/plugins/chai-dom/).
+The [_expect_](http://chaijs.com/api/bdd/) and [_assert_](http://chaijs.com/api/assert/) styles are available. A few useful plugins are also included: [chai-subset](http://chaijs.com/plugins/chai-subset/), [chai-as-promised](chaijs.com/plugins/chai-as-promised/), [chai-dom](http://chaijs.com/plugins/chai-dom/).
 
 ```javascript
 'Openrunner-Script: v1';
