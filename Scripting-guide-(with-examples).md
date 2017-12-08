@@ -416,7 +416,7 @@ const tab = await tabs.create();
 await transaction('HomePage', async t => {
     await tab.navigate('http://localhost', {timeout: '10s'});
     await tab.run(async () => {
-        const fancyJavascriptWidget = await wait.selector('div.fancyJavascriptWidget');
+        const fancyJSWidget = await wait.selector('div.fancyJSWidget');
         await eventSimulation.keyboardKeys(fancyJavascriptWidget, [
             ...'Hallo!',
             'Enter',
