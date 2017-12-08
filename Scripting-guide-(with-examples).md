@@ -414,10 +414,10 @@ await include('eventSimulation');
 const tab = await tabs.create();
 
 await transaction('HomePage', async t => {
-    await tab.navigate('https://www.computest.nl/contact/', {timeout: '10s'});
+    await tab.navigate('http://localhost', {timeout: '10s'});
     await tab.run(async () => {
-        const nameInput = await wait.selector('textarea[name=your-message]');
-        await eventSimulation.keyboardKeys(nameInput, [
+        const fancyJavascriptWidget = await wait.selector('div.fancyJavascriptWidget');
+        await eventSimulation.keyboardKeys(fancyJavascriptWidget, [
             ...'Hallo!',
             'Enter',
             ...'Wereld',
