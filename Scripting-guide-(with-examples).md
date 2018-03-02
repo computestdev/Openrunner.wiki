@@ -47,16 +47,19 @@ The "tabs" module is used to create new tabs, to navigate them to an URL, to run
 const tabs = await include('tabs');
 await include('wait');
 
+// tabs.create():
 // Create a new tab (another tab may be created by calling this function a 
 // second time)
 const tab = await tabs.create();
 
+// tab.navigate():
 // Navigate the tab to the given URL, as if a user entered something in the 
 // address bar. This function will wait until the HTML begins to load, if 
 // this takes longer than 10 seconds, an error is thrown. (the default 
 // timeout is 30s) 
 await tab.navigate('http://computest.nl/', {timeout: '10s'});
 
+// tab.run():
 // Run the given function within the content of the tab and wait until the 
 // function is done. Note: if the tab navigates to a new page before the 
 // function is done, an error will be thrown
@@ -64,6 +67,7 @@ await tab.run(async () => {
     console.log('The url is:', document.location.href)
 });
 
+// tab.wait():
 // Run the given function within the content of the tab and wait until the
 // function is done. However if the tab navigates to a new page before the
 // function is done, execute the function again on the new page.
@@ -74,13 +78,16 @@ await tab.wait(async () => {
     await wait.selector('.cookieConsentButton');
 });
 
+// tab.waitForNewPage():
 // Run the given function within the content of the tab and wait until the 
 // tab has navigated to a different page.
 // This function is useful if you are clicking on a regular link and you 
 // would like to wait until the next page is starting to load
-await tab.waitForNewPage(async () => {
-    const button = await wait.selector('.cookieConsentButton');
-    button.click();
+await tab.wait(async () => { // first find something we would like to click on
+    cookieButton = await wait.selector('.cookieConsentButton'); 
+});
+await tab.waitForNewPage(async () => { // then perform the click
+    cookieButton.click();
 });
 
 // It is also possible to pass data to your function:
