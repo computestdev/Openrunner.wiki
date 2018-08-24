@@ -100,6 +100,21 @@ const bodyClass = await tab.run(async () => {
     return document.body.className;
 });
 console.log('body class is', bodyClass);
+
+// Using a Frame object, you can run scripts in any iframe (even cross-origin)
+await tab.run(async () => {
+    const iframe = await wait.documentInteractive().selector('iframe#my-frame');
+    const frame = await tabs.frame(iframe, {timeout: '10s'});
+    await frame.run(async () => {
+        console.log('The src of the iframe is:', document.location.href)
+    });
+    await frame.wait(async () => {
+        cookieButton = await wait.selector('.cookieConsentButton'); 
+    });
+    await frame.waitForNewPage(async () => {
+        cookieButton.click();
+    });
+});
 ```
 
 # Assertions
