@@ -101,7 +101,8 @@ const bodyClass = await tab.run(async () => {
 });
 console.log('body class is', bodyClass);
 
-// Using the tabs.frame() method, you can run scripts in any iframe (even cross-origin)
+// Using the tabs.frame() method, you can run scripts in any iframe. This
+// even works cross-origin iframes
 await tab.run(async () => {
     const iframe = await wait.documentInteractive().selector('iframe#my-frame');
     const frame = await tabs.frame(iframe, {timeout: '10s'});
