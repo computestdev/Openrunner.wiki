@@ -37,6 +37,19 @@ await transaction('HomePage', async t => {
                   .isDisplayed();
     });
 });
+
+// By default, if an error is encountered during a transaction (for 
+// example navigating to an url times out), your script will stop.
+// By setting `eatError` to true, only the transaction itself will 
+// fail and the script will continue with the next transactions:
+await transaction('TrySomething', async t => {
+  t.eatError = true;
+  await tab.navigate('http://badserver.example', {timeout: '2s'});
+});
+// This transaction will always run, even if 'TrySomething' fails:
+await transaction('NextTransaction', async t => {
+  await tab.navigate('http://computest.nl', {timeout: '2s'});
+});
 ```
 
 # Tabs
