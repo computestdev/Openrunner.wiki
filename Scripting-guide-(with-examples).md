@@ -1,3 +1,5 @@
+Before you start, have a look at the page with [common scripting mistakes](https://github.com/computestdev/Openrunner/wiki/Common-scripting-mistakes). More knowledge, less frustration!
+
 # Setting a timeout for the entire script
 As a fail safe, each script has a default timeout of 60 seconds. (note that a lot of commands such as `navigate` and `wait` also have their own timeouts)
 
