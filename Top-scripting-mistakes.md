@@ -52,8 +52,7 @@ Unfortunately this fails when the page is reloaded of redirected to another page
 ```js
 // Wrong!
 // This script causes an error message:
-// "The web page has navigated away while the execution of the content
-script was pending"
+// "The web page has navigated away while the execution of the content script was pending"
 await tab.run(async () => {
     const simpleLink = await wait.selector('a[href]');
     simpleLink.click();
