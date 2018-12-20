@@ -73,7 +73,7 @@ await tab.run(async () => {
 });
 ```
 
-Another moment the script mail fail is after a redirect (HTTP redirects don't have this issue, only
+In other cases the script might fail is after a redirect (HTTP redirects don't have this issue, only
 client side redirects are affected).
 
 Assume we visit the following page:
