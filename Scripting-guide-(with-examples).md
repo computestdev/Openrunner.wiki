@@ -15,7 +15,7 @@ Before you start, have a look at the page with [common scripting mistakes](https
     1. [Wait actions](#wait-actions)
         1. [.timeout(duration)](#timeoutduration)
         1. [.target(value)](#targetvalue)
-        1. [.amount(minimum, maximum)](#amountminimummaximum)
+        1. [.amount(minimum, maximum)](#amountminimum-maximum)
         1. [.selector(cssSelector)](#selectorcssselector)
         1. [.selectorAll(cssSelector)](#selectorallcssselector)
         1. [.xpath(expression)](#xpathexpression)
