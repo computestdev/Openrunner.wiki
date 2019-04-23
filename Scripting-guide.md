@@ -11,6 +11,15 @@ Before you start, have a look at the page with [common scripting mistakes](https
     1. [httpEvents](#httpevents)
     1. [screenshot](#screenshot)
     1. [mutationEvents](#mutationevents)
+1. [Wait](#wait)
+    1. [Wait actions](#wait-actions)
+1. [Simulating input events (mouse / keyboard)](#simulating-input-events-mouse--keyboard)   
+    1. [Clicking](#clicking)
+    1. [Keyboard with text Input](#keyboard-with-text-input)
+    1. [Keyboard, events only](#keyboard-events-only)
+    1. [Focus](#focus)
+1. [Blocking HTTP requests](#blocking-http-requests)
+1. [Modifying HTTP Requests](#modifying-http-requests)
 
 # Setting a timeout for the entire script
 As a fail safe, each script has a default timeout of 60 seconds. (note that a lot of commands such as `navigate` and `wait` also have their own timeouts)
