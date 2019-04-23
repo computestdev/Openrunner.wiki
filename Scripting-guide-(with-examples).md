@@ -1,5 +1,17 @@
 Before you start, have a look at the page with [common scripting mistakes](https://github.com/computestdev/Openrunner/wiki/Common-scripting-mistakes). More knowledge, less frustration!
 
+# Table of contents
+1. [Setting a timeout for the entire script](#setting-a-timeout-for-the-entire-script)
+1. [Logging](#logging)
+1. [Transactions](#transactions)
+1. [Tabs](#tabs)
+1. [Assertions](#assertions)
+1. [Events](#events)
+    1. [contentEvents](#contentevents)
+    1. [httpEvents](#httpevents)
+    1. [screenshot](#screenshot)
+    1. [mutationEvents](#mutationevents)
+
 # Setting a timeout for the entire script
 As a fail safe, each script has a default timeout of 60 seconds. (note that a lot of commands such as `navigate` and `wait` also have their own timeouts)
 
